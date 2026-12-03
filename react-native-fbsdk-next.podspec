@@ -13,7 +13,11 @@ Pod::Spec.new do |s|
   s.homepage      = package['homepage']
   s.source        = { :git => 'https://github.com/thebergamo/react-native-fbsdk-next.git', :tag => "v#{package['version']}" }
   s.platforms     = { :ios => "12.0", :tvos => "12.0" }
-  s.dependency      'React-Core'
+  if respond_to?(:install_modules_dependencies, true)
+    install_modules_dependencies(s)
+  else
+    s.dependency 'React-Core'
+  end
   s.cocoapods_version   = '>= 1.12.0'
 
   s.subspec 'Core' do |ss|
